@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>I love you so much ❤️</title>
+  <style>
+    :root{
+      --bg1:#ff9a9e;
+      --bg2:#fecfef;
+      --text:#2b0a2b;
+    }
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      overflow:hidden;
+    }
+    .card{
+      text-align:center;padding:3rem;border-radius:1rem;backdrop-filter:blur(6px);
+      box-shadow:0 10px 30px rgba(0,0,0,0.12);background:rgba(255,255,255,0.25);
+      max-width:720px;width:90%;
+    }
+    h1{font-size:clamp(2rem,5vw,3.6rem);margin:0;color:var(--text);letter-spacing:0.02em}
+    p{margin:.6rem 0 1.6rem;font-size:1.05rem;color:rgba(43,10,43,0.85)}
+    .hearts{position:relative;height:220px;pointer-events:none}
+    .heart{
+      position:absolute;left:50%;top:50%;width:28px;height:28px;transform-origin:center bottom;
+      transform:translate(-50%,-50%) rotate(45deg) scale(0.9);
+      background:linear-gradient(180deg,#ff4466 0%, #ff77aa 100%);
+      border-radius:6px 6px 6px 6px;opacity:.95;
+      animation:floatUp linear infinite;
+      box-shadow:0 6px 16px rgba(0,0,0,0.12);
+    }
+    .heart:before, .heart:after{
+      content:'';position:absolute;width:28px;height:28px;border-radius:50%;background:inherit;top:-14px;left:0}
+    .heart:after{left:-14px}
+    .heart.n1{width:22px;height:22px;top:70%;left:30%;transform:translate(-50%,-50%) rotate(45deg);animation-duration:6s;animation-delay:-1s}
+    .heart.n2{width:40px;height:40px;top:65%;left:70%;animation-duration:8s;animation-delay:-2s}
+    .heart.n3{width:16px;height:16px;top:85%;left:50%;animation-duration:5s;animation-delay:-0.4s}
+    .heart.n4{width:30px;height:30px;top:60%;left:15%;animation-duration:7s;animation-delay:-1.8s}
+    .heart.n5{width:24px;height:24px;top:80%;left:85%;animation-duration:6.5s;animation-delay:-0.6s}
+    @keyframes floatUp{
+      0%{transform:translate(-50%,20vh) rotate(45deg) scale(0.6);opacity:0}
+      10%{opacity:1}
+      50%{transform:translate(calc(-50% + 6vw),-10vh) rotate(45deg) scale(1)}
+      100%{transform:translate(calc(-50% - 10vw),-120vh) rotate(45deg) scale(0.8);opacity:0}
+    }
+    .btn{display:inline-block;padding:.6rem 1rem;border-radius:999px;background:rgba(255,255,255,0.85);text-decoration:none;color:var(--text);font-weight:600;box-shadow:0 6px 18px rgba(43,10,43,0.08)}
+    @media (max-width:420px){.card{padding:2rem}.hearts{height:150px}}
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <h1>I love you so much ❤️</h1>
+    <p>You are my everything — today, tomorrow and always.</p>
+    <div class="hearts" aria-hidden="true">
+      <div class="heart n1"></div>
+      <div class="heart n2"></div>
+      <div class="heart n3"></div>
+      <div class="heart n4"></div>
+      <div class="heart n5"></div>
+    </div>
+    <a class="btn" href="#" onclick="navigator.share?navigator.share({title:'I love you',text:'I love you so much ❤️',url:location.href}):alert('Share this page URL with your loved one!');return false;">Share this page</a>
+  </main>
+  <script>
+    document.querySelector('h1').setAttribute('tabindex','-1');
+    document.querySelector('h1').focus();
+  </script>
+</body>
+</html>
